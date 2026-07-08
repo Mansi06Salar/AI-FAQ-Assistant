@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI FAQ Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+    <h1>AI FAQ Assistant</h1>
+
+    <div class="upload-section">
+
+    <h3>Upload FAQ PDF</h3>
+
+    <form id="uploadForm">
+
+        <input
+            type="file"
+            id="pdfFile"
+            name="pdf"
+            accept=".pdf"
+            required
+        >
+
+        <button type="submit">
+            Upload PDF
+        </button>
+
+    </form>
+
+    <p id="uploadStatus"></p>
+
+</div>
+
+</div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
