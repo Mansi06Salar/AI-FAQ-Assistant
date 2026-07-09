@@ -5,47 +5,96 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>AI FAQ Assistant</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 
 </head>
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-    <h1>AI FAQ Assistant</h1>
+    <h1>🤖 AI FAQ Assistant</h1>
 
-    <div class="upload-section">
+    <p class="subtitle">
+        Upload a PDF and ask questions about its contents.
+    </p>
 
-    <h3>Upload FAQ PDF</h3>
+    <!-- Upload Section -->
 
-    <form id="uploadForm">
+    <div class="card">
 
-        <input
-            type="file"
-            id="pdfFile"
-            name="pdf"
-            accept=".pdf"
-            required
-        >
+        <h2>📄 Upload PDF</h2>
 
-        <button type="submit">
-            Upload PDF
-        </button>
+        <form id="uploadForm">
 
-    </form>
+            <input
+                type="file"
+                id="pdfFile"
+                name="pdf"
+                accept=".pdf"
+                required
+            >
 
-    <p id="uploadStatus"></p>
+            <button type="submit">
+                Upload
+            </button>
+
+        </form>
+
+        <p id="uploadStatus"></p>
+
+    </div>
+
+    <!-- Question Section -->
+
+    <div class="card">
+
+        <h2>💬 Ask a Question</h2>
+
+        <div class="question-section">
+
+            <input
+                type="text"
+                id="questionInput"
+                placeholder="Ask anything from the uploaded PDF..."
+            >
+
+            <button id="askButton">
+                Ask
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Conversation -->
+
+    <div class="card">
+
+        <h2>📝 Conversation</h2>
+
+        <div id="chatBox"></div>
+
+    </div>
+
+    <footer>
+
+    Built using
+    <strong>Flask</strong> •
+    <strong>Gemini API</strong> •
+    <strong>FAISS</strong>
+
+    </footer>
 
 </div>
 
-</div>
-
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 

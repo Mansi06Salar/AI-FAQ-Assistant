@@ -1,14 +1,16 @@
 from flask import Flask, render_template, request, jsonify
 import os
 
-from rag.pdf_reader import extract_text_from_pdf
-from rag.chunker import chunk_text
+from rag.pipeline import process_pdf, ask_question
 
 app = Flask(__name__)
 
 UPLOAD_FOLDER = "uploads"
 
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+
+# Create uploads folder if it doesn't exist
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 
 @app.route("/")
@@ -20,35 +22,58 @@ def home():
 def upload_pdf():
 
     if "pdf" not in request.files:
-        return jsonify({"message": "No file selected."})
+        return jsonify({
+            "success": False,
+            "message": "No PDF file received."
+        })
 
     file = request.files["pdf"]
 
     if file.filename == "":
-        return jsonify({"message": "Please choose a PDF."})
+        return jsonify({
+            "success": False,
+            "message": "Please select a PDF."
+        })
 
-    file_path = os.path.join(app.config["UPLOAD_FOLDER"], file.filename)
+    file_path = os.path.join(
+        app.config["UPLOAD_FOLDER"],
+        file.filename
+    )
 
     file.save(file_path)
 
-    # Read PDF
-    text = extract_text_from_pdf(file_path)
-
-    # Chunk Text
-    chunks = chunk_text(text)
-
-    print("\n========== CHUNKS ==========\n")
-
-    for i, chunk in enumerate(chunks, start=1):
-
-        print(f"\n------ Chunk {i} ------\n")
-
-        print(chunk)
-
-    print("\n============================\n")
+    total_chunks = process_pdf(file_path)
 
     return jsonify({
-        "message": f"PDF uploaded successfully! Created {len(chunks)} chunks."
+        "success": True,
+        "message": f"PDF processed successfully! ({total_chunks} chunks indexed)"
+    })
+
+
+@app.route("/ask", methods=["POST"])
+def ask():
+
+    data = request.get_json()
+
+    if not data:
+        return jsonify({
+            "success": False,
+            "answer": "Invalid request."
+        })
+
+    question = data.get("question", "").strip()
+
+    if question == "":
+        return jsonify({
+            "success": False,
+            "answer": "Please enter a question."
+        })
+
+    answer = ask_question(question)
+
+    return jsonify({
+        "success": True,
+        "answer": answer
     })
 
 
