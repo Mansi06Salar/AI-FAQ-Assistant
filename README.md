@@ -127,7 +127,7 @@ pip install -r requirements.txt
 
 ## 🔑 Environment Variables
 
-🔑 Environment Variables
+
 
 Create a .env file in the project root.
 
