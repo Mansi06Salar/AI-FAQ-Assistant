@@ -127,15 +127,15 @@ pip install -r requirements.txt
 
 ## 🔑 Environment Variables
 
-Create a `.env` file in the project root.
+🔑 Environment Variables
+
+Create a .env file in the project root.
 
 Add your Gemini API Key.
 
-```text
 GEMINI_API_KEY=YOUR_API_KEY
-```
 
----
+You can generate a Gemini API key from Google AI Studio.
 
 ## ▶️ Run the Application
 
